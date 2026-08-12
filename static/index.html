@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Work Intake & Automation Hub</title>
+    <!-- Google Fonts Inter & Fira Code -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-logo">🌌</div>
+                <div class="brand-text">
+                    <h1>Antigravity</h1>
+                    <span>Workflow Hub</span>
+                </div>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-target="dashboard-view" id="nav-dashboard">
+                    <span class="icon">📊</span> Dashboard
+                </a>
+                <a href="#" class="nav-item" data-target="intake-view" id="nav-intake">
+                    <span class="icon">📥</span> New Intake
+                </a>
+                <a href="#" class="nav-item" data-target="workflows-view" id="nav-workflows">
+                    <span class="icon">⚙️</span> All Workflows
+                </a>
+                <a href="#" class="nav-item" data-target="settings-view" id="nav-settings">
+                    <span class="icon">🔑</span> API Settings
+                </a>
+            </nav>
+            
+            <div class="api-status-card">
+                <h3>API Key Status</h3>
+                <div class="status-indicator" id="gemini-status">
+                    <span class="dot warning"></span> Gemini: Unchecked
+                </div>
+                <div class="status-indicator" id="openai-status">
+                    <span class="dot warning"></span> OpenAI: Unchecked
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="main-header">
+                <div class="header-title">
+                    <h2 id="view-title">Dashboard Overview</h2>
+                    <p id="view-subtitle">Monitor and review automated agent workflows</p>
+                </div>
+            </header>
+
+            <!-- Dashboard View -->
+            <section id="dashboard-view" class="view-section active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon info">🔄</div>
+                        <div class="stat-value" id="stat-total">0</div>
+                        <div class="stat-label">Total Submissions</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon warning">👀</div>
+                        <div class="stat-value" id="stat-review">0</div>
+                        <div class="stat-label">Requires Review</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon success">✅</div>
+                        <div class="stat-value" id="stat-completed">0</div>
+                        <div class="stat-label">Completed</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon error">❌</div>
+                        <div class="stat-value" id="stat-failed">0</div>
+                        <div class="stat-label">Failed</div>
+                    </div>
+                </div>
+
+                <div class="dashboard-split">
+                    <!-- Recent Submissions -->
+                    <div class="dashboard-panel">
+                        <h3>Recent Workflow Submissions</h3>
+                        <div class="table-container">
+                            <table class="workflow-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Title</th>
+                                        <th>Priority</th>
+                                        <th>Deadline</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recent-workflows-body">
+                                    <tr>
+                                        <td colspan="6" class="text-center">No workflows submitted yet. Go to 'New Intake' to begin.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Terminal Activity Trace -->
+                    <div class="dashboard-panel log-panel">
+                        <div class="log-header">
+                            <h3>Real-Time Activity Trace</h3>
+                            <button class="btn btn-sm btn-outline" id="clear-logs-btn">Clear View</button>
+                        </div>
+                        <div class="terminal" id="activity-logs-container">
+                            <div class="terminal-line system">[SYSTEM] Antigravity Intake Monitor Initialized. Ready for intake tasks.</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- New Intake View -->
+            <section id="intake-view" class="view-section">
+                <div class="intake-grid">
+                    <div class="intake-card main-form">
+                        <h3>Submit Unstructured Text</h3>
+                        <p class="description">Enter raw email contents, meeting summaries, bug reports, customer requests, or general founder instructions below. The AI agent will plan actions and draft responses automatically.</p>
+                        
+                        <form id="intake-form">
+                            <div class="form-group">
+                                <label for="intake-text">Raw Content</label>
+                                <textarea id="intake-text" rows="12" placeholder="Paste your unstructured text here..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block" id="submit-intake-btn">
+                                <span class="spinner" id="submit-spinner"></span> Submit to AI Workflow Planner
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Presets Sidebar -->
+                    <div class="intake-presets">
+                        <h3>Test Scenarios Quick-Load</h3>
+                        <p class="description">Click on a test scenario to prefill the text area with the required verification contents.</p>
+                        
+                        <div class="preset-card" id="preset-scenario-1">
+                            <div class="preset-badge business">Scenario 1</div>
+                            <h4>Routine Business Work</h4>
+                            <p>Summarize partner discussion, extract follow-ups, draft email, and set reminder.</p>
+                        </div>
+                        
+                        <div class="preset-card" id="preset-scenario-2">
+                            <div class="preset-badge product">Scenario 2</div>
+                            <h4>Product / Website Review</h4>
+                            <p>Verify hedamo.com uptime, headings, and report. (Live website check)</p>
+                        </div>
+                        
+                        <div class="preset-card" id="preset-scenario-3">
+                            <div class="preset-badge warning">Scenario 3</div>
+                            <h4>Ambiguous Request</h4>
+                            <p>"Please take care of the documentation and send it..." (Tests missing information flags)</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- All Workflows View -->
+            <section id="workflows-view" class="view-section">
+                <div class="workflows-container">
+                    <div class="workflows-list-panel">
+                        <div class="panel-header">
+                            <h3>Workflow Submissions</h3>
+                            <input type="text" id="workflow-search" class="form-control" placeholder="Search workflows...">
+                        </div>
+                        <div class="workflows-scroll-list" id="workflows-list">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Detail Display Pane -->
+                    <div class="workflow-detail-panel" id="workflow-detail">
+                        <div class="empty-detail-state">
+                            <div class="empty-icon">⚙️</div>
+                            <h3>No Workflow Selected</h3>
+                            <p>Select a workflow from the list on the left to review its AI analysis, actions, and tool output details.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- API Settings View -->
+            <section id="settings-view" class="view-section">
+                <div class="settings-card">
+                    <h3>Configure Agent API Keys</h3>
+                    <p class="description">Set up your API credentials. Keys are saved securely to a local <code>.env</code> file in the project folder and loaded instantly by the backend. No keys are sent to external third parties except the respective API providers.</p>
+                    
+                    <div class="api-key-alert warning" id="keys-missing-alert">
+                        ⚠️ **No API Keys Detected**: You must configure at least one API key below for the AI agent to parse requests.
+                    </div>
+                    
+                    <form id="settings-form">
+                        <div class="form-group">
+                            <label for="gemini-key-input">Gemini API Key</label>
+                            <input type="password" id="gemini-key-input" class="form-control" placeholder="AIzaSy...">
+                            <small class="form-text">Recommended. Used to power the default <code>gemini-1.5-flash</code> model.</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="openai-key-input">OpenAI API Key</label>
+                            <input type="password" id="openai-key-input" class="form-control" placeholder="sk-proj-...">
+                            <small class="form-text">Optional. If set, can serve as a primary or fallback processor (using <code>gpt-4o-mini</code>).</small>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary" id="save-settings-btn">Save Configurations</button>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Edit Arguments Modal -->
+    <div class="modal" id="edit-args-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Action Arguments</h3>
+                <span class="close-modal" id="close-modal-btn">&times;</span>
+            </div>
+            <form id="edit-args-form">
+                <input type="hidden" id="edit-action-id">
+                <div id="args-fields-container">
+                    <!-- Fields dynamically generated based on tool -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" id="cancel-modal-btn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save & Execute</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>

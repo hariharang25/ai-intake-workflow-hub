@@ -1,0 +1,8 @@
+.env
+workagent_submission.zip
+*.db
+__pycache__/
+briefs/
+test_outputs/
+.agents/
+.gemini/
