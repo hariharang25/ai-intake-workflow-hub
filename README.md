@@ -124,8 +124,12 @@ OPENAI_API_KEY=your_openai_api_key_here
 ## 🤖 How I Used AI
 
 - **Tools Used**: Antigravity IDE (Gemini 3.5 Flash).
-- **What I Used Them For**: Code generation for database schemas, writing CSS variables, structuring FastAPI routes, and testing HTML interface responsiveness.
-- **AI Mistake & Resolution**:
-  - *Mistake*: During development, the model generated an invalid Pydantic V2 schema configuration in `llm.py` that passed an unsupported dictionary structure to `response_schema`.
-  - *Identification*: Uvicorn startup crashed showing a Pydantic configuration validation error when checking Gemini parameters.
-  - *Resolution*: Replaced the dictionary representation with the direct Pydantic class signature `InterpretationModel` which matched the newer SDK specifications.
+- **What I Used Them For**: Code generation for SQLite database schemas, crafting dark-mode glassmorphic CSS styling, setting up FastAPI routers, and assembling the front-end JS timeline trackers.
+- **AI Mistakes & Resolutions**:
+  1. *Mistake 1 (Protobuf Schema Conflicts)*: The AI initially declared nested `Dict` fields and optional parameters in the Pydantic parser model (`InterpretationModel`). 
+     - *Identification*: The SDK crashed on initialization with `ValueError: Protocol message Schema has no "default" field` and `ValueError: Protocol message Schema has no "additionalProperties" field` when generating schemas.
+     - *Resolution*: Flattened the schema into required basic string parameters, mapping empty/optional arguments to `"none"`, and reconstituted them into dictionaries in the backend prior to DB operations.
+  2. *Mistake 2 (Legacy Model Reference & SDK conversion failures)*: The AI hardcoded the legacy `"gemini-1.5-flash"` model identifier and relied on passing the Pydantic class to `response_schema`.
+     - *Identification*: The server logs showed a `NotFound: 404 models/gemini-1.5-flash is not found` error because the model has been retired in this environment. Additionally, passing the schema object caused formatting errors in the output where the model placed JSON blocks inside single fields.
+     - *Resolution*: Ran a diagnostic script to query `list_models()`, which showed `gemini-3.5-flash` was available. Updated the model to `"gemini-3.5-flash"` and refactored the pipeline to use Gemini's raw JSON mode (`response_mime_type="application/json"`) with the structure described explicitly in the system instruction. This bypassed SDK schema translation bugs completely and guaranteed stable parsing.
+
