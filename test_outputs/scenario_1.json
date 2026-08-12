@@ -1,0 +1,41 @@
+{
+    "title": "Acme Corp Partner Integration Discussion",
+    "summary": "Initial discussion with Sarah from Acme Corp regarding partner integration. Request includes sending a thank-you email and setting a 7-day reminder to check the proposal status.",
+    "priority": "medium",
+    "deadline": "7 days",
+    "missing_information": "Specific details of the discussion points and proposal content are missing and must be provided to refine the follow-up.",
+    "automation_potential": "Drafting thank-you emails and setting follow-up tasks/reminders can be fully automated based on template rules.",
+    "human_confirmation_needed": "Review the drafted email for accuracy before sending to the partner.",
+    "action_items": [
+        {
+            "title": "Draft thank-you email to Sarah",
+            "routing": "review",
+            "reason": "Drafting client-facing communication requires human review and approval before sending.",
+            "tool_name": "draft_communication",
+            "arg_recipient": "sarah@acme.com",
+            "arg_subject": "Great speaking with you - Acme Corp Partner Integration",
+            "arg_purpose": "Thank Sarah for the discussion about partner integration and express excitement about working together.",
+            "arg_tone": "professional",
+            "arg_url": "none",
+            "arg_task_title": "none",
+            "arg_task_description": "none",
+            "arg_task_assignee": "none",
+            "arg_task_priority": "none"
+        },
+        {
+            "title": "Set follow-up reminder",
+            "routing": "automatic",
+            "reason": "Creating an internal task or reminder is low-risk and can be handled automatically.",
+            "tool_name": "create_task_record",
+            "arg_recipient": "none",
+            "arg_subject": "none",
+            "arg_purpose": "none",
+            "arg_tone": "none",
+            "arg_url": "none",
+            "arg_task_title": "Follow up with Sarah on proposal status",
+            "arg_task_description": "Reminder to follow up with Sarah from Acme Corp regarding the partner integration proposal status.",
+            "arg_task_assignee": "none",
+            "arg_task_priority": "medium"
+        }
+    ]
+}

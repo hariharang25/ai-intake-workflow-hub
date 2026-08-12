@@ -1,0 +1,41 @@
+{
+    "title": "Website Review for hedamo.com",
+    "summary": "Analyze the website hedamo.com using supported automated tools and prepare a brief technical report.",
+    "priority": "medium",
+    "deadline": "None",
+    "missing_information": "None",
+    "automation_potential": "The initial website analysis and scanning can be fully automated using the website check tool.",
+    "human_confirmation_needed": "Reviewing the generated technical report to ensure accuracy before sending to the user.",
+    "action_items": [
+        {
+            "title": "Run automated check on hedamo.com",
+            "routing": "automatic",
+            "reason": "The system has an automated website check tool that can be executed immediately to scan hedamo.com.",
+            "tool_name": "run_website_check",
+            "arg_recipient": "none",
+            "arg_subject": "none",
+            "arg_purpose": "none",
+            "arg_tone": "none",
+            "arg_url": "hedamo.com",
+            "arg_task_title": "none",
+            "arg_task_description": "none",
+            "arg_task_assignee": "none",
+            "arg_task_priority": "none"
+        },
+        {
+            "title": "Log website review task",
+            "routing": "automatic",
+            "reason": "Creating a record to track the generation and delivery of the technical report.",
+            "tool_name": "create_task_record",
+            "arg_recipient": "none",
+            "arg_subject": "none",
+            "arg_purpose": "none",
+            "arg_tone": "none",
+            "arg_url": "none",
+            "arg_task_title": "Compile technical report for hedamo.com",
+            "arg_task_description": "Generate a short technical report based on the automated check results run on hedamo.com",
+            "arg_task_assignee": "Technical Auditor",
+            "arg_task_priority": "medium"
+        }
+    ]
+}

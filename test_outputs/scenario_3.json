@@ -1,0 +1,26 @@
+{
+    "title": "Documentation Distribution Request",
+    "summary": "The user requested to send documentation to everyone before an upcoming meeting, but did not specify the document, the recipients, or the meeting details.",
+    "priority": "medium",
+    "deadline": "None",
+    "missing_information": "Recipients ('everyone'), the documentation file or topic, and the meeting details (date/time).",
+    "automation_potential": "Drafting and sending the email automatically once the document and recipient list are provided.",
+    "human_confirmation_needed": "We need the user to clarify who needs to receive the documentation, which document is being referred to, and when the meeting is.",
+    "action_items": [
+        {
+            "title": "Clarify document details, recipients, and meeting schedule",
+            "routing": "clarification",
+            "reason": "The request is missing critical details regarding the recipients, the documentation file/topic, and the meeting time.",
+            "tool_name": "none",
+            "arg_recipient": "none",
+            "arg_subject": "none",
+            "arg_purpose": "none",
+            "arg_tone": "none",
+            "arg_url": "none",
+            "arg_task_title": "none",
+            "arg_task_description": "none",
+            "arg_task_assignee": "none",
+            "arg_task_priority": "none"
+        }
+    ]
+}

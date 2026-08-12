@@ -116,8 +116,17 @@ def analyze_text(text: str) -> dict:
 
             
             response = model.generate_content(text)
-            parsed_json = json.loads(response.text)
+            logger.info(f"Gemini raw response text: {response.text}")
+            raw_text = response.text.strip()
+            try:
+                parsed_json = json.loads(raw_text)
+            except json.JSONDecodeError:
+                logger.info("JSON standard load failed; attempting raw_decode recovery")
+                decoder = json.JSONDecoder()
+                parsed_json, _ = decoder.raw_decode(raw_text)
             return parsed_json
+
+
             
         except Exception as e:
             logger.error(f"Gemini generation error: {e}")
